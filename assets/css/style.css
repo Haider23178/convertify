@@ -1,0 +1,392 @@
+
+/* ==============================
+   GLOBAL STYLES
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #F8F9FC;
+    color: #202033;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* ==============================
+   NAVIGATION BAR
+================================= */
+
+.navbar {
+    width: 100%;
+    min-height: 85px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #FFFFFF;
+    border-bottom: 1px solid #EEEEF5;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: #292044;
+}
+
+.logo span {
+    color: #7555E8;
+    font-size: 32px;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 35px;
+}
+
+.navbar nav a {
+    color: #55556A;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    color: #7555E8;
+}
+
+.nav-btn {
+    background: #7555E8;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 9px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-btn:hover {
+    background: #6040CF;
+    transform: translateY(-2px);
+}
+
+
+/* ==============================
+   HERO SECTION
+================================= */
+
+.hero {
+    text-align: center;
+    padding: 85px 20px 75px;
+    background: linear-gradient(180deg, #F0EDFF, #F8F9FC);
+}
+
+.tagline {
+    display: inline-block;
+    color: #7555E8;
+    background: #E8E1FF;
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 800;
+    line-height: 1.2;
+    color: #252039;
+}
+
+.hero h1 span {
+    color: #7555E8;
+}
+
+.hero-description {
+    max-width: 600px;
+    margin: 20px auto 35px;
+    color: #77768A;
+    font-size: 16px;
+}
+
+
+/* ==============================
+   UPLOAD BOX
+================================= */
+
+.upload-box {
+    background: #FFFFFF;
+    border: 2px dashed #B9A8F5;
+    border-radius: 18px;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    box-shadow: 0 10px 35px rgba(66, 47, 130, 0.07);
+    transition: 0.3s;
+}
+
+.upload-box:hover {
+    border-color: #7555E8;
+    box-shadow: 0 15px 40px rgba(117, 85, 232, 0.12);
+}
+
+.upload-icon {
+    font-size: 55px;
+    color: #7555E8;
+    margin-bottom: 10px;
+}
+
+.upload-box h2 {
+    font-size: 23px;
+    color: #292044;
+}
+
+.upload-box p {
+    color: #88879A;
+    margin: 8px 0 20px;
+}
+
+.upload-btn {
+    background: #7555E8;
+    color: white;
+    border: none;
+    padding: 14px 35px;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.upload-btn:hover {
+    background: #6040CF;
+    transform: translateY(-2px);
+}
+
+.upload-box small {
+    display: block;
+    color: #9998A8;
+    margin-top: 18px;
+    font-size: 12px;
+}
+
+
+/* ==============================
+   TOOLS SECTION
+================================= */
+
+.tools-section {
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.tools-section > h2,
+.about-section h2 {
+    font-size: 34px;
+    color: #292044;
+    font-weight: 800;
+}
+
+.tools-section > p {
+    color: #858397;
+    margin-top: 10px;
+    margin-bottom: 40px;
+}
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    text-align: left;
+}
+
+.tool-card {
+    background: #FFFFFF;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #EEEEF5;
+    box-shadow: 0 5px 20px rgba(30, 20, 70, 0.03);
+    transition: 0.3s;
+}
+
+.tool-card:hover {
+    transform: translateY(-7px);
+    border-color: #C8B9FF;
+    box-shadow: 0 12px 30px rgba(117, 85, 232, 0.10);
+}
+
+.tool-icon {
+    width: 55px;
+    height: 55px;
+    background: #F0ECFF;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.tool-card h3 {
+    font-size: 19px;
+    color: #292044;
+    margin-bottom: 10px;
+}
+
+.tool-card p {
+    color: #858397;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.tool-card a {
+    color: #7555E8;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.tool-card a:hover {
+    color: #4E32B6;
+}
+
+
+/* ==============================
+   ABOUT SECTION
+================================= */
+
+.about-section {
+    text-align: center;
+    padding: 65px 20px;
+    background: #F0EDFF;
+}
+
+.about-section p {
+    color: #77768A;
+    margin-top: 12px;
+}
+
+
+/* ==============================
+   FOOTER
+================================= */
+
+footer {
+    background: #211B35;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+footer h3 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+footer p {
+    color: #C0BDCC;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 900px) {
+
+    .tools-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .navbar {
+        padding: 20px 5%;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .navbar nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .tools-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 60px 15px;
+    }
+
+    .tools-section {
+        padding: 55px 20px;
+    }
+
+    .tools-section > h2,
+    .about-section h2 {
+        font-size: 27px;
+    }
+
+}
+
+
+/* Upload Status Messages */
+.upload-status {
+    margin-top: 20px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: pre-line;
+    display: none;
+}
+
+/* Success Message */
+.upload-status.success {
+    display: block;
+    background-color: #e8f8ee;
+    color: #198754;
+    border: 1px solid #b7e4c7;
+}
+
+/* Error Message */
+.upload-status.error {
+    display: block;
+    background-color: #fdeaea;
+    color: #dc3545;
+    border: 1px solid #f5c2c7;
+}
+
+/* Uploading Message */
+.upload-status.loading {
+    display: block;
+    background-color: #eef2ff;
+    color: #5145cd;
+    border: 1px solid #c7d2fe;
+}

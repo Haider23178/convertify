@@ -1,5 +1,10 @@
 <?php
 
+require_once __DIR__ . '/cors.php';
+if (!configureApiCors()) {
+    return;
+}
+
 const MAX_AI_REQUEST_BYTES = 2 * 1024 * 1024;
 const MAX_AI_CONTENT_CHARACTERS = 120000;
 

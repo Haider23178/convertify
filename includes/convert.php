@@ -1,5 +1,10 @@
 <?php
 
+require_once __DIR__ . '/cors.php';
+if (!configureApiCors()) {
+    return;
+}
+
 const MAX_UPLOAD_SIZE = 25 * 1024 * 1024;
 const CONVERSION_TIMEOUT_SECONDS = 120;
 

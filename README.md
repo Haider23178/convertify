@@ -42,6 +42,24 @@ Word paragraphs and tables are extracted in the browser. Scanned PDFs use Englis
 - JPG to PNG is lossless. PNG to JPG is lossy and fills transparent areas with white.
 - Image conversion and PDF text annotation run in the browser.
 
-## Hosting note
+## Deploy: PHP backend container + Netlify frontend
 
-The app's backend requires PHP and LibreOffice. Standard Netlify hosting does not run PHP or LibreOffice, so deploying this repository directly to Netlify will not enable its conversion endpoints. Use a PHP-capable host for the full app, or provide a separately hosted PHP/LibreOffice backend before deploying a Netlify frontend.
+Netlify serves the static frontend; a separate container runs PHP and LibreOffice for Office-to-PDF conversions and the optional AI proxy. The Netlify build creates `dist/index.html` from the shared page template and configures the browser to call the backend directly. Do not deploy the PHP endpoints as static files.
+
+### Deploy the backend
+
+1. Build the image from this repository with `docker build -t convertify-backend .`.
+2. Deploy the image to a container host that supports persistent environment variables and inbound HTTP on port 80.
+3. Configure `CONVERTIFY_AI_API_KEY` on the backend host if AI PowerPoint tools are needed. `CONVERTIFY_AI_BASE_URL` and `CONVERTIFY_AI_MODEL` are optional; their defaults are documented above. Never put the AI key in Netlify or browser code.
+4. Set `CONVERTIFY_ALLOWED_ORIGIN` to the exact HTTPS origin of the Netlify site (for example, `https://convertify.netlify.app`) to allow its browser requests. Do not use `*`.
+5. Confirm the backend's public origin uses HTTPS and reaches the container. Keep the backend origin handy for the Netlify setting below.
+
+The image includes PHP 8.2, cURL, LibreOffice Writer/Calc/Impress, and upload/execution limits for 25 MB files. LibreOffice conversion files are created in a private temporary directory and removed after each request.
+
+### Deploy the frontend
+
+1. Connect the GitHub repository to Netlify after the latest commit has been pushed.
+2. In Netlify environment variables, set `CONVERTIFY_API_BASE_URL` to the backend origin only, for example `https://convertify-api.example.com` (no path or trailing slash).
+3. Deploy. `netlify.toml` runs the static build and publishes `dist/`; it writes the backend origin into the frontend configuration.
+
+The Netlify build intentionally fails if `CONVERTIFY_API_BASE_URL` is missing or is not an HTTPS origin, so the published frontend cannot silently point to broken local PHP routes. Rebuild after changing that URL. The backend must allow the Netlify origin through `CONVERTIFY_ALLOWED_ORIGIN`.

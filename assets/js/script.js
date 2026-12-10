@@ -15,6 +15,7 @@
     const privacyLabel = document.getElementById("privacyLabel");
     const processingNoteText = document.getElementById("processingNoteText");
     const maxFileSize = 25 * 1024 * 1024;
+    const apiBaseUrl = (window.CONVERTIFY_API_BASE_URL || "").replace(/\/+$/, "");
     const libraries = {};
     let selectedFile = null;
     let pdfPageCount = 0;
@@ -51,6 +52,10 @@
 
     function currentTool() {
         return tools[toolSelect.value];
+    }
+
+    function apiUrl(path) {
+        return apiBaseUrl ? apiBaseUrl + "/" + path : path;
     }
 
     function showStatus(message, type) {
@@ -572,7 +577,7 @@
         formData.append("file", selectedFile);
         formData.append("tool", toolSelect.value);
 
-        const response = await fetch("includes/convert.php", {
+        const response = await fetch(apiUrl("includes/convert.php"), {
             method: "POST",
             body: formData
         });
@@ -847,7 +852,7 @@
             throw new Error("No text or tables could be extracted. The original file is unchanged.");
         }
         showStatus("Sending extracted text and tables to the configured AI provider...", "loading");
-        const response = await fetch("includes/ai-presentation.php", {
+        const response = await fetch(apiUrl("includes/ai-presentation.php"), {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({

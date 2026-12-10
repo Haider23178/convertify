@@ -13,7 +13,7 @@
 </head>
 <body>
     <header class="site-header">
-        <a class="brand" href="index.php" aria-label="Convertify home">
+        <a class="brand" href="./" aria-label="Convertify home">
             <span class="brand-mark" aria-hidden="true">
                 <svg viewBox="0 0 32 32" fill="none"><path d="M16 3.5 19.7 12l8.8 4-8.8 4L16 28.5 12.3 20 3.5 16l8.8-4L16 3.5Z" fill="currentColor"/><circle cx="24.8" cy="7.2" r="2" fill="#A99AFB"/></svg>
             </span>
@@ -218,10 +218,11 @@
     </main>
 
     <footer class="site-footer">
-        <a class="brand footer-brand" href="index.php"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 3.5 19.7 12l8.8 4-8.8 4L16 28.5 12.3 20 3.5 16l8.8-4L16 3.5Z" fill="currentColor"/><circle cx="24.8" cy="7.2" r="2" fill="#A99AFB"/></svg></span><span>convertify</span></a>
+        <a class="brand footer-brand" href="./"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 3.5 19.7 12l8.8 4-8.8 4L16 28.5 12.3 20 3.5 16l8.8-4L16 3.5Z" fill="currentColor"/><circle cx="24.8" cy="7.2" r="2" fill="#A99AFB"/></svg></span><span>convertify</span></a>
         <p>Useful little tools for your everyday files.</p>
         <span class="footer-copyright">© 2026 Convertify</span>
     </footer>
+    <script src="assets/js/config.js"></script>
     <script src="assets/js/script.js"></script>
 </body>
 </html>

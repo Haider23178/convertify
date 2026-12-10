@@ -48,13 +48,13 @@ Netlify serves the static frontend; a separate container runs PHP and LibreOffic
 
 ### Deploy the backend
 
-1. Build the image from this repository with `docker build -t convertify-backend .`.
-2. Deploy the image to a container host that supports persistent environment variables and inbound HTTP on port 80.
-3. Configure `CONVERTIFY_AI_API_KEY` on the backend host if AI PowerPoint tools are needed. `CONVERTIFY_AI_BASE_URL` and `CONVERTIFY_AI_MODEL` are optional; their defaults are documented above. Never put the AI key in Netlify or browser code.
-4. Set `CONVERTIFY_ALLOWED_ORIGIN` to the exact HTTPS origin of the Netlify site (for example, `https://convertify.netlify.app`) to allow its browser requests. Do not use `*`.
+1. Connect the pushed GitHub repository to Render and create a Blueprint from `render.yaml`.
+2. Select a compute plan that can handle LibreOffice conversions; the service listens on port `10000`.
+3. Configure `CONVERTIFY_ALLOWED_ORIGIN` in the Render dashboard to the exact HTTPS origin of the Netlify site (for example, `https://convertify.netlify.app`). Do not use `*`.
+4. Configure `CONVERTIFY_AI_API_KEY` on Render if AI PowerPoint tools are needed. `CONVERTIFY_AI_BASE_URL` and `CONVERTIFY_AI_MODEL` are optional; their defaults are documented above. Never put the AI key in Netlify or browser code.
 5. Confirm the backend's public origin uses HTTPS and reaches the container. Keep the backend origin handy for the Netlify setting below.
 
-The image includes PHP 8.2, cURL, LibreOffice Writer/Calc/Impress, and upload/execution limits for 25 MB files. LibreOffice conversion files are created in a private temporary directory and removed after each request.
+The image includes PHP 8.2, cURL, LibreOffice Writer/Calc/Impress, and upload/execution limits for 25 MB files. LibreOffice conversion files are created in a private temporary directory and removed after each request. You can also build locally with `docker build -t convertify-backend .` and run it with `docker run --rm -p 8080:10000 convertify-backend`.
 
 ### Deploy the frontend
 

@@ -9,6 +9,8 @@ RUN apt-get update \
         libreoffice-impress \
         libreoffice-writer \
     && docker-php-ext-install curl \
+    && sed -i 's/Listen 80/Listen 10000/' /etc/apache2/ports.conf \
+    && sed -i 's/<VirtualHost \*:80>/<VirtualHost *:10000>/' /etc/apache2/sites-available/000-default.conf \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /var/www/html
@@ -16,5 +18,6 @@ COPY . /var/www/html
 COPY docker/php.ini /usr/local/etc/php/conf.d/convertify.ini
 
 ENV CONVERTIFY_SOFFICE_PATH=/usr/bin/libreoffice
+ENV PORT=10000
 
-EXPOSE 80
+EXPOSE 10000

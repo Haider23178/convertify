@@ -42,7 +42,43 @@ Word paragraphs and tables are extracted in the browser. Scanned PDFs use Englis
 - JPG to PNG is lossless. PNG to JPG is lossy and fills transparent areas with white.
 - Image conversion and PDF text annotation run in the browser.
 
-## Deploy: PHP backend container + Netlify frontend
+## Current free demo: Netlify + XAMPP tunnel
+
+The public demo is available at [Convertify on Netlify](https://convertify-haidernaeem10-demo-2026121.netlify.app). Netlify hosts the frontend; PHP and LibreOffice run on the Windows PC through a Cloudflare Quick Tunnel.
+
+This is a temporary demo setup, not production hosting. The PC, PHP server, and tunnel must remain running. Quick Tunnel URLs are temporary and have no uptime guarantee. The API is public and has no authentication or rate limiting; CORS only controls browser origins and is not access control. Do not use this setup for sensitive documents or expose the project directory, uploads, or phpMyAdmin.
+
+### Start or restart the demo backend
+
+Requirements: XAMPP PHP 8.2+, LibreOffice, and `cloudflared`. Ensure PHP has `proc_open` and `curl` enabled. Open PowerShell and copy only the API files into a separate document root so the rest of the project is not exposed:
+
+```powershell
+$projectRoot = 'C:\xampp\htdocs\convertify'
+$apiRoot = Join-Path $env:TEMP 'convertify-api-netlify-demo'
+New-Item -ItemType Directory -Force -Path (Join-Path $apiRoot 'includes') | Out-Null
+Copy-Item (Join-Path $projectRoot 'includes\cors.php') (Join-Path $apiRoot 'includes\cors.php') -Force
+Copy-Item (Join-Path $projectRoot 'includes\convert.php') (Join-Path $apiRoot 'includes\convert.php') -Force
+Copy-Item (Join-Path $projectRoot 'includes\ai-presentation.php') (Join-Path $apiRoot 'includes\ai-presentation.php') -Force
+$env:CONVERTIFY_ALLOWED_ORIGIN = 'https://convertify-haidernaeem10-demo-2026121.netlify.app'
+$env:CONVERTIFY_SOFFICE_PATH = 'C:\Program Files\LibreOffice\program\soffice.com'
+# Optional: set this locally before starting PHP; never commit the real key.
+# $env:CONVERTIFY_AI_API_KEY = 'your-server-side-api-key'
+& 'C:\xampp\php\php.exe' -S 127.0.0.1:8766 -t $apiRoot
+```
+
+Leave that PowerShell window open. In a second PowerShell window, start the tunnel:
+
+```powershell
+cloudflared tunnel --url http://127.0.0.1:8766
+```
+
+Copy the `https://...trycloudflare.com` origin printed by `cloudflared`. In the Netlify site settings, set `CONVERTIFY_API_BASE_URL` to that origin only (no path or trailing slash), then trigger a new deploy. The variable is a public API address, not a secret. The Netlify build injects it into the frontend. The backend's `CONVERTIFY_ALLOWED_ORIGIN` must remain set to the exact Netlify site origin above.
+
+When the PC or tunnel restarts, repeat these steps; Quick Tunnels usually receive a new URL. Update `CONVERTIFY_API_BASE_URL` and redeploy Netlify each time it changes. Press **Ctrl+C** in both PowerShell windows to stop the local server and tunnel.
+
+For AI PowerPoint on this setup, configure `CONVERTIFY_AI_API_KEY` in the same PowerShell window before starting PHP. The AI key must stay server-side; never put it in Netlify frontend variables, JavaScript, or Git. See the AI section above for provider settings.
+
+## Stable deployment: PHP backend container + Netlify frontend
 
 Netlify serves the static frontend; a separate container runs PHP and LibreOffice for Office-to-PDF conversions and the optional AI proxy. The Netlify build creates `dist/index.html` from the shared page template and configures the browser to call the backend directly. Do not deploy the PHP endpoints as static files.
 

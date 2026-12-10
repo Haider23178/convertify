@@ -99,3 +99,7 @@ The image includes PHP 8.2, cURL, LibreOffice Writer/Calc/Impress, and upload/ex
 3. Deploy. `netlify.toml` runs the static build and publishes `dist/`; it writes the backend origin into the frontend configuration.
 
 The Netlify build intentionally fails if `CONVERTIFY_API_BASE_URL` is missing or is not an HTTPS origin, so the published frontend cannot silently point to broken local PHP routes. Rebuild after changing that URL. The backend must allow the Netlify origin through `CONVERTIFY_ALLOWED_ORIGIN`.
+
+
+Deployed on netlify
+`https://convertify-haidernaeem10-demo-2026121.netlify.app/`
